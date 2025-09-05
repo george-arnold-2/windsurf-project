@@ -121,152 +121,169 @@ const Calculator: React.FC = () => {
     className?: string;
     children: React.ReactNode;
     'data-testid'?: string;
-  }> = ({ onClick, className = '', children, 'data-testid': testId }) => (
-    <button
-      onClick={onClick}
-      data-testid={testId}
-      className={`h-16 text-xl font-semibold rounded-lg transition-all duration-200 hover:scale-105 active:scale-95 ${className}`}
-    >
-      {children}
-    </button>
-  );
+    type?: 'number' | 'operator' | 'function' | 'equals';
+  }> = ({ onClick, className = '', children, 'data-testid': testId, type = 'number' }) => {
+    const baseClasses = "h-14 text-2xl font-bold rounded-xl transition-all duration-150 active:scale-95 shadow-lg border-2";
+    
+    const typeClasses = {
+      number: "bg-gray-100 hover:bg-gray-200 text-gray-900 border-gray-300 shadow-gray-200/50",
+      operator: "bg-orange-500 hover:bg-orange-600 text-white border-orange-400 shadow-orange-300/50",
+      function: "bg-gray-400 hover:bg-gray-500 text-white border-gray-300 shadow-gray-300/50",
+      equals: "bg-orange-500 hover:bg-orange-600 text-white border-orange-400 shadow-orange-300/50"
+    };
+
+    return (
+      <button
+        onClick={onClick}
+        data-testid={testId}
+        className={`${baseClasses} ${typeClasses[type]} ${className}`}
+      >
+        {children}
+      </button>
+    );
+  };
 
   return (
-    <div className="max-w-sm mx-auto mt-8 bg-gray-900 rounded-2xl shadow-2xl p-6">
-      <div className="mb-4">
+    <div className="w-80 mx-auto mt-8 bg-black rounded-3xl shadow-2xl p-6 border-4 border-gray-800">
+      {/* Display */}
+      <div className="mb-6">
         <div 
-          className="bg-gray-800 rounded-lg p-4 text-right text-white text-3xl font-mono min-h-[60px] flex items-center justify-end overflow-hidden"
+          className="bg-gray-900 rounded-2xl p-6 text-right text-white text-4xl font-light min-h-[80px] flex items-center justify-end overflow-hidden border-2 border-gray-700"
           data-testid="display"
         >
           {state.display}
         </div>
       </div>
       
+      {/* Button Grid */}
       <div className="grid grid-cols-4 gap-3">
-        {/* Row 1 */}
+        {/* Row 1: Function buttons */}
         <Button
           onClick={clear}
-          className="col-span-2 bg-red-500 hover:bg-red-600 text-white"
+          className="col-span-2"
+          type="function"
           data-testid="clear"
         >
-          Clear
+          AC
         </Button>
         <Button
           onClick={() => performOperation('/')}
-          className="bg-orange-500 hover:bg-orange-600 text-white"
+          type="operator"
           data-testid="divide"
         >
           ÷
         </Button>
         <Button
           onClick={() => performOperation('*')}
-          className="bg-orange-500 hover:bg-orange-600 text-white"
+          type="operator"
           data-testid="multiply"
         >
           ×
         </Button>
 
-        {/* Row 2 */}
+        {/* Row 2: Numbers 7-9 and subtract */}
         <Button
           onClick={() => inputNumber('7')}
-          className="bg-gray-700 hover:bg-gray-600 text-white"
+          type="number"
           data-testid="number-7"
         >
           7
         </Button>
         <Button
           onClick={() => inputNumber('8')}
-          className="bg-gray-700 hover:bg-gray-600 text-white"
+          type="number"
           data-testid="number-8"
         >
           8
         </Button>
         <Button
           onClick={() => inputNumber('9')}
-          className="bg-gray-700 hover:bg-gray-600 text-white"
+          type="number"
           data-testid="number-9"
         >
           9
         </Button>
         <Button
           onClick={() => performOperation('-')}
-          className="bg-orange-500 hover:bg-orange-600 text-white"
+          type="operator"
           data-testid="subtract"
         >
           −
         </Button>
 
-        {/* Row 3 */}
+        {/* Row 3: Numbers 4-6 and add */}
         <Button
           onClick={() => inputNumber('4')}
-          className="bg-gray-700 hover:bg-gray-600 text-white"
+          type="number"
           data-testid="number-4"
         >
           4
         </Button>
         <Button
           onClick={() => inputNumber('5')}
-          className="bg-gray-700 hover:bg-gray-600 text-white"
+          type="number"
           data-testid="number-5"
         >
           5
         </Button>
         <Button
           onClick={() => inputNumber('6')}
-          className="bg-gray-700 hover:bg-gray-600 text-white"
+          type="number"
           data-testid="number-6"
         >
           6
         </Button>
         <Button
           onClick={() => performOperation('+')}
-          className="bg-orange-500 hover:bg-orange-600 text-white"
+          type="operator"
           data-testid="add"
         >
           +
         </Button>
 
-        {/* Row 4 */}
+        {/* Row 4: Numbers 1-3 and equals (spans 2 rows) */}
         <Button
           onClick={() => inputNumber('1')}
-          className="bg-gray-700 hover:bg-gray-600 text-white"
+          type="number"
           data-testid="number-1"
         >
           1
         </Button>
         <Button
           onClick={() => inputNumber('2')}
-          className="bg-gray-700 hover:bg-gray-600 text-white"
+          type="number"
           data-testid="number-2"
         >
           2
         </Button>
         <Button
           onClick={() => inputNumber('3')}
-          className="bg-gray-700 hover:bg-gray-600 text-white"
+          type="number"
           data-testid="number-3"
         >
           3
         </Button>
         <Button
           onClick={handleEquals}
-          className="row-span-2 bg-blue-500 hover:bg-blue-600 text-white"
+          className="row-span-2 h-[7.5rem]"
+          type="equals"
           data-testid="equals"
         >
           =
         </Button>
 
-        {/* Row 5 */}
+        {/* Row 5: 0 (spans 2 cols) and decimal */}
         <Button
           onClick={() => inputNumber('0')}
-          className="col-span-2 bg-gray-700 hover:bg-gray-600 text-white"
+          className="col-span-2"
+          type="number"
           data-testid="number-0"
         >
           0
         </Button>
         <Button
           onClick={inputDecimal}
-          className="bg-gray-700 hover:bg-gray-600 text-white"
+          type="number"
           data-testid="decimal"
         >
           .
